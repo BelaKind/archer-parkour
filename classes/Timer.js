@@ -13,4 +13,8 @@ class Timer {
             return false
         } 
     }
+
+    get_elapsed_time() {
+        return this.elapsed_time - this.start_time
+    }
 }

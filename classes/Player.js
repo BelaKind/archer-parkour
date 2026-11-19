@@ -18,13 +18,14 @@ class Player {
         // how many pixels the drawn player is actually wide
         this.realWidth = 20
         this.height = 64
-        this.weight = 1500  
+        this.weight = 2000  
         this.velocity = 0
         this.speed = 300
         this.jump_height = 600
         this.facing_direction = 1
         this.shoot_timer = new Timer()
         this.jump_timer = new Timer()
+        this.coyote_time = 10
         this.isOnGround = false
         this.aim_sensitivity = 100
         this.aim_y = 0
@@ -54,7 +55,8 @@ class Player {
     }
 
     update_player(deltaTime) {
-        this.velocity += this.weight * deltaTime;    
+        this.coyote_time -= deltaTime
+        this.velocity += this.weight * deltaTime;
         this.position.y += this.velocity * deltaTime;
         this.isOnGround = false
         this.update_hitbox()
@@ -65,16 +67,21 @@ class Player {
                 this.velocity = 0;
                 this.position.y = colliding_tile.tile_y - this.hitbox.height
                 this.update_hitbox()
+                this.coyote_time = 0.1
                 this.isOnGround = true
             }else{
                 this.velocity = 0
                 this.position.y = colliding_tile.tile_y + game.current_level.height
                 this.update_hitbox()
             }
-            if (keys.isSpace && this.isOnGround) {
-                this.isOnGround = false
-                this.velocity -= this.jump_height
-            }
+            
+        }
+        if(keys.isSpace && (this.coyote_time > 0)) {
+            this.velocity = 0;
+            this.isOnGround = false
+            this.velocity -= this.jump_height
+            this.coyote_time = 0
+            console.log('2nd jump')
         }
 
         if (keys.isLeft) {
