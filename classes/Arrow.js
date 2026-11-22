@@ -57,9 +57,9 @@ class Arrow {
         let colliding_tile = cycle_tiles(this, 'circle').find((tile) => tile_list[tile.identifier].texture == 'target')
 
         if(this.isAimline) {
-            if(!colliding_tile) {
-                colliding_tile = cycle_tiles(this, 'circle').find((tile) => tile_list[tile.identifier].player_solid)
-            }
+            // if(!colliding_tile) {
+            //     colliding_tile = cycle_tiles(this, 'circle').find((tile) => tile_list[tile.identifier].player_solid)
+            // }
         }else{
             if(!colliding_tile) {
                 colliding_tile = cycle_tiles(this, 'circle').find((tile) => tile_list[tile.identifier].arrow_solid)
