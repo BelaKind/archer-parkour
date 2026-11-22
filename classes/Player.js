@@ -84,7 +84,6 @@ class Player {
                     bow_animation_index = this.bow_angles[key]
                 }
             }
-            console.log(-aim_line_angle)
             c.globalAlpha = 1
             c.drawImage(assets[this.current_animation], this.animation_index*this.width-1, 0, this.width, this.height, 0, 0, this.width, this.width)
             if(this.current_animation === 'player_idle') {
