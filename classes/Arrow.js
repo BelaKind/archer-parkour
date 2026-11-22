@@ -27,7 +27,7 @@ class Arrow {
         this.isAimline = false
 
         this.arrowhead = {
-            radius: 2.5,
+            radius: 5,
             x: player_x - this.width / 2,
             y: player_y - this.height / 2,
         }
@@ -45,6 +45,13 @@ class Arrow {
         c.globalAlpha = 1
         c.drawImage(texture, -(this.width / 2), -(this.height / 2))
         c.restore(); 
+
+
+        c.beginPath();
+        c.setLineDash([]);
+        c.arc(this.arrowhead.x, this.arrowhead.y, this.arrowhead.radius, 0, Math.PI * 2, false);
+        c.strokeStyle = 'red';
+        c.stroke();
     }
     update_arrow(deltaTime, current_arrow) {
         let colliding_tile = cycle_tiles(this, 'circle').find((tile) => tile_list[tile.identifier].texture == 'target')
@@ -65,8 +72,8 @@ class Arrow {
             this.position.y += (this.shot.y_steps * this.shot.speed_multiplier) * deltaTime
             this.shot.y_steps += this.weight * deltaTime
             let unit_vector = normalize_vector(this.shot.x_steps, this.shot.y_steps)
-            this.arrowhead.x = (this.position.x + this.width / 2) + (unit_vector.unit_vector_x * (this.width / 2 - this.arrowhead.radius))
-            this.arrowhead.y = (this.position.y + this.height / 2) + (unit_vector.unit_vector_y * (this.width / 2 - this.arrowhead.radius))
+            this.arrowhead.x = (this.position.x + this.width / 2) + (unit_vector.unit_vector_x * (this.width / 2 - this.arrowhead.radius)) + this.width
+            this.arrowhead.y = (this.position.y + this.height / 2) + (unit_vector.unit_vector_y * (this.width / 2 - this.arrowhead.radius)) + this.height
             if(colliding_tile) {
                 if(tile_list[colliding_tile.identifier].texture == 'target' && !this.isAimline) {
                     arrows.splice(current_arrow, 1)
