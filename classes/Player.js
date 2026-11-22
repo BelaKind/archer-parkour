@@ -15,10 +15,10 @@ class Player {
             height: 0,
         }
         this.width = 64
+        this.height = 64
         // how many pixels the drawn player is actually wide (in the image)
         this.realWidth = 20
 
-        this.height = 64
         this.weight = 2000  
 
         // movement variables
@@ -38,6 +38,13 @@ class Player {
         this.aim_sensitivity = 100
         this.aim_y = 0
         this.arrows_remaining = 20
+
+        // animation
+        this.last_animation_frame = 0
+        this.animation_index = 0
+        this.current_animation = ''
+        this.pixel_shift = {0: 0, 1: 1, 2: 2, 3: 1, 4: 0} // (frame: pixels to shift)
+        this.bow_angles = {'-63': 0, '-33': 1, 0: 2, 50: 3, 68: 4}
         
     }
     get sides() {
@@ -47,18 +54,62 @@ class Player {
     }
 
     
-    draw_player(texture) {
+    draw_player(assets, delta_time) {
+        let aim_line_angle = 0
+        let bow_animation_index = 0
+        this.last_animation_frame += delta_time
+        if(this.last_animation_frame >= 0.1) {// tenth of a second (for 10 fps)
+            this.last_animation_frame = 0
+            this.animation_index = (this.animation_index + 1) % (assets[this.current_animation].width/this.width)
+        } 
+
+        
+        aim_line_angle = calculate_flight_angle(aim_line.shot.y_steps, aim_line.shot.x_steps)
+        aim_line_angle = aim_line_angle * 180/ Math.PI
+         
         if(this.facing_direction == -1) {
             c.save()
             // set set orgin so the body of the player in the image is aligned as before 
             c.translate(this.hitbox.position.x + this.hitbox.width + this.hitbox.position.x - this.position.x, this.position.y);
             c.scale(-1, 1)
+            let current_range = Infinity
+            if (aim_line_angle >= 0) {                 // mirror the angle horizontally
+                aim_line_angle = 180 - aim_line_angle
+            } else {
+                aim_line_angle = -180 - aim_line_angle
+            }
+            for(const key of Object.keys(this.bow_angles)) {
+                if(Math.abs(aim_line_angle - key) < current_range){
+                    current_range = Math.abs(aim_line_angle - key)
+                    bow_animation_index = this.bow_angles[key]
+                }
+            }
+            console.log(-aim_line_angle)
             c.globalAlpha = 1
-            c.drawImage(texture, 0, 0, 64, 64)
+            c.drawImage(assets[this.current_animation], this.animation_index*this.width-1, 0, this.width, this.height, 0, 0, this.width, this.width)
+            if(this.current_animation === 'player_idle') {
+                c.drawImage(assets['bow'], bow_animation_index*this.width-1, 0, this.width, this.height, 0, 0+this.pixel_shift[this.animation_index], this.width, this.width)
+            }else{
+                c.drawImage(assets['bow'], bow_animation_index*this.width-1, 0, this.width, this.height, 0, 0, this.width, this.width)
+            }
             c.restore()
         }else{
+            let current_range = Infinity
+            for(const key of Object.keys(this.bow_angles)) {
+                
+                if(Math.abs(aim_line_angle - key) < current_range){
+                    current_range = Math.abs(aim_line_angle - key)
+                    bow_animation_index = this.bow_angles[key]
+                }
+            }
             c.globalAlpha = 1
-            c.drawImage(texture, this.position.x, this.position.y, 64, 64)
+            c.drawImage(assets[this.current_animation], this.animation_index*this.width-1, 0, this.width, this.height, this.position.x, this.position.y, this.width, this.width)
+            if(this.current_animation === 'player_idle') {
+                c.drawImage(assets['bow'], bow_animation_index*this.width-1, 0, this.width, this.height, this.position.x, this.position.y+this.pixel_shift[this.animation_index], this.width, this.width)
+            }else{
+                c.drawImage(assets['bow'], bow_animation_index*this.width-1, 0, this.width, this.height, this.position.x, this.position.y, this.width, this.width)
+            }
+            
         }
         
     }
@@ -137,6 +188,22 @@ class Player {
             }else if(this.x_velocity < 0){
                 this.x_velocity = Math.min(this.x_velocity + this.friction * deltaTime, 0)
             }
+            
+        }
+
+        if(this.x_velocity !== 0) {
+            if(this.current_animation !== 'player_walking') {
+                this.animation_index = 0
+                this.last_animation_frame = 0
+                this.current_animation = 'player_walking'
+            }
+        }else{
+            if(this.current_animation !== 'player_idle') {
+                this.animation_index = 0
+                this.last_animation_frame = 0
+                this.current_animation = 'player_idle'
+            }
+            
             
         }
         this.position.x += this.x_velocity * deltaTime
