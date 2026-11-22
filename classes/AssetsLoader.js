@@ -3,7 +3,9 @@ class AssetsLoader {
         this.textures = [
             {name: 'regular_sandstone'},
             {name: 'target'},
-            {name: 'player'},
+            {name: 'player_walking'},
+            {name: 'player_idle'},
+            {name: 'bow'},
             {name: 'arrow'},
             {name: 'menu'},
             {name: 'wall'},
