@@ -4,11 +4,12 @@ function playing() {
     c.fillStyle = '#a4e4fc'
     c.fillRect(0, 0, canvas.width, canvas.height)
     load_tilemap()
-    player.update_hitbox()
-    player.update_player(delta_time.delta_time)
-    player.update_hitbox()
-    player.draw_player(assets_loader.assets['player'])
     draw_aim_line()
+    player.update_hitbox()
+    player.update_player(delta_time.delta_time, )
+    player.update_hitbox()
+    player.draw_player(assets_loader.assets, delta_time.delta_time)
+
     draw_arrows()
     c.font = '15px "PressStart2P-Regular"'
     c.fillStyle = 'red'
