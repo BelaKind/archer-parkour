@@ -8,7 +8,7 @@
 | gameplay |  player design |
 | :---: | :---: | 
 | ![gameplay](Screenshots/new_gameplay.gif) | ![portal design](Screenshots/portal_design.png) |
-| **start screen** | **death screen** |
+| **start screen** | **idle animation** |
 | ![start screen](Screenshots/start_screen.png) | ![idle animation](Screenshots/idle_animation.gif) |
 
 
