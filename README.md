@@ -9,12 +9,12 @@
 | :---: | :---: | 
 | ![gameplay](Screenshots/new_gameplay.gif) | ![portal design](Screenshots/portal_design.png) |
 | **start screen** | **death screen** |
-| ![start screen](Screenshots/start_screen.png) | ![death message](Screenshots/death_screen.png) |
+| ![start screen](Screenshots/start_screen.png) | ![idle animation](Screenshots/idle_animation.gif) |
 
 
 ## Usage
 
-Starting this game is just as easy as opening this link [Archer Parkour](https://belakind.github.io/archer-parkour/) in your browser. Have fun playing!
+Starting this game is just as easy as opening [Archer Parkour](https://belakind.github.io/archer-parkour/) in your browser. **Have fun playing**!
 
 ## Controls
 
@@ -35,25 +35,24 @@ This game is completly built with vanilla browser technologies, mostly with java
 
 ## New features & changes
 
-- new level design
-- new 2nd level
-- the player has the ability to auto jump when he is touching a stair
-- new textures for walls, buildings, stairs, portal
-- arrows are limited (makes the game a bit harder)
-- the hitbox of the player maches the image you see 
-- removed typo on the start screen
+- player has friction and glides a bit
+- the arrow hitbox matches it's real arrowhead
+- added coyote time to let the player jump for a few frames after he left an edge
+- player has an idle and a walking animation
+- the bow has 5 angles that changes depending on the aiming angle
 
 ## Coming soon
 
 - more and better animations for all objects
 - enemies
+- more levels
 
 ## Known bugs
+- the angles of the bow are slightly then the real aiming angle (because the arrow spritesheet only has 5 angles)
 
-- At some angles the arrows don't get stuck correctly in the tiles
 ## Side note
 
-I'm building this game for terra by Hack Club. This was my work of the first four weeks, updates will come in the next weeks of the terra event.
+I'm building this game for terra by Hack Club. This was my work of the first five weeks, updates will come in the next weeks of the terra event.
 
 ## Credits
 
