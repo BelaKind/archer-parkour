@@ -46,13 +46,6 @@ class Arrow {
         c.drawImage(texture, -(this.width / 2), -(this.height / 2))
         c.restore(); 
 
-
-        c.beginPath();
-        c.setLineDash([]);
-        let unit_vector = normalize_vector(this.shot.x_steps, this.shot.y_steps)
-        c.arc((this.position.x) + (unit_vector.unit_vector_x * (this.width + this.arrowhead.radius)), (this.position.y) + (unit_vector.unit_vector_y * (this.width + this.arrowhead.radius)) , this.arrowhead.radius, 0, Math.PI * 2, false);
-        c.strokeStyle = 'red';
-        c.stroke();
     }
     update_arrow(deltaTime, current_arrow) {
         
