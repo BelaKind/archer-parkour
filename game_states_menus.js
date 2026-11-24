@@ -3,14 +3,17 @@ function playing() {
     c.globalAlpha = 1
     c.fillStyle = '#a4e4fc'
     c.fillRect(0, 0, canvas.width, canvas.height)
+    c.save()
+    c.translate(game.camera.scroll_x, game.camera.scroll_y)
+    c.scale(2, 2)
     load_tilemap()
     draw_aim_line()
     player.update_hitbox()
     player.update_player(delta_time.delta_time, )
     player.update_hitbox()
     player.draw_player(assets_loader.assets, delta_time.delta_time)
-
     draw_arrows()
+    c.restore()
     c.font = '15px "PressStart2P-Regular"'
     c.fillStyle = 'red'
     c.globalAlpha = 1
