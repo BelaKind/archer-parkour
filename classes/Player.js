@@ -113,7 +113,8 @@ class Player {
         
     }
 
-    update_player(deltaTime) {
+    update_player(deltaTime) {        
+        this.update_hitbox()
         this.velocity += this.weight * deltaTime;
         this.position.y += this.velocity * deltaTime;
         this.update_hitbox()
@@ -122,6 +123,11 @@ class Player {
         this.move(deltaTime)
         this.check_collsion()
         
+        game.camera.scroll_y += -this.velocity * deltaTime
+        console.log(this.velocity)
+        this.position.x = 0
+        this.position.y = 0 - game.camera.scroll_y
+        this.update_hitbox() 
         
         
 
@@ -206,6 +212,7 @@ class Player {
             
         }
         this.position.x += this.x_velocity * deltaTime
+        game.camera.scroll_x += -this.x_velocity * deltaTime
         this.update_hitbox()
     }
 
