@@ -55,7 +55,6 @@ class Arrow {
             this.shot.y_steps += this.weight * deltaTime
             this.position.x += (this.shot.x_steps * this.shot.speed_multiplier) * deltaTime
             this.position.y += (this.shot.y_steps * this.shot.speed_multiplier) * deltaTime
-            console.log((this.shot.y_steps * this.shot.speed_multiplier) * deltaTime)
             let unit_vector = normalize_vector(this.shot.x_steps, this.shot.y_steps)
             this.arrowhead.x = (this.position.x) + (unit_vector.unit_vector_x * (this.width + this.arrowhead.radius))
             this.arrowhead.y = (this.position.y) + (unit_vector.unit_vector_y * (this.width + this.arrowhead.radius)) 
