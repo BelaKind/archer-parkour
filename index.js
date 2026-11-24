@@ -297,6 +297,8 @@ function reset_game() {
     player = new Player()
     arrows = []
     game.state = 'playing'
+    game.camera.scroll_x = 0
+    game.camera.scroll_y = 0
     game.load_level()
     .then(() => {
         game.current_map = [...game.current_level.map]
