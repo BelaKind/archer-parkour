@@ -5,6 +5,12 @@ class Game {
         this.isMouseLocked = false
         this.current_level = new Level()
         this.current_map = null
+
+        this.camera = {
+            scroll_x: -canvas.width/2,
+            scroll_y: -canvas.height/2,
+        }
+
     }
 
     load_level() {
