@@ -4,8 +4,9 @@ function playing() {
     c.fillStyle = '#a4e4fc'
     c.fillRect(0, 0, canvas.width, canvas.height)
     c.save()
-    c.translate(game.camera.scroll_x, game.camera.scroll_y)
-    c.scale(2, 2)
+    c.scale(1.5, 1.5)
+    // c.translate(Math.min(game.camera.scroll_x, -500) +500, game.camera.scroll_y + 300)
+    c.translate(Math.min(Math.max(game.camera.scroll_x, -1140), -500) +500, Math.min(Math.max(game.camera.scroll_y, -660), -300) + 300)
     load_tilemap()
     draw_aim_line()
     player.update_hitbox()
@@ -19,6 +20,7 @@ function playing() {
     c.globalAlpha = 1
     c.fillText(`Targets remaining: ${count_targets()}`, 30, 20)
     c.fillText(`Arrows remaining: ${player.arrows_remaining}`, 30, 40)
+    console.log({x: game.camera.scroll_x, y: game.camera.scroll_y})
 
 }
 
