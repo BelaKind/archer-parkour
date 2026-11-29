@@ -63,8 +63,8 @@ class Player {
             this.animation_index = (this.animation_index + 1) % (assets[this.current_animation].width/this.width)
         } 
 
-        
-        aim_line_angle = calculate_flight_angle(aim_line.shot.y_steps, aim_line.shot.x_steps)
+        console.log(aim_line.angle)
+        aim_line_angle = aim_line.angle
         aim_line_angle = aim_line_angle * 180/ Math.PI
          
         if(this.facing_direction == -1) {
@@ -144,17 +144,16 @@ class Player {
             let hitbox_x_offset = this.hitbox.position.x - this.position.x
             if(colliding_tile && (tile_list[game.current_map[colliding_tile.index]].texture == 'stair' || tile_list[game.current_map[colliding_tile.index]].texture == 'stair_left')) {
                 if(colliding_tile.tile_y >= this.sides.bottom - game.current_level.height) {
-                    console.log({player: this.position.y, tile: colliding_tile.tile_y})
                     this.position.y = colliding_tile.tile_y - this.height
                     this.update_hitbox()
                 }else{
                     this.x_velocity = 0
-                    this.position.x = (colliding_tile.tile_x - game.current_level.width) + hitbox_x_offset
+                    this.position.x = (colliding_tile.tile_x - this.realWidth) - hitbox_x_offset
                     this.update_hitbox()
                 }
             }else if(colliding_tile){
                 this.x_velocity = 0
-                this.position.x = (colliding_tile.tile_x - game.current_level.width) + hitbox_x_offset
+                this.position.x = (colliding_tile.tile_x - this.realWidth) - hitbox_x_offset
                 this.update_hitbox()
             }
             if(this.hitbox.position.x + this.hitbox.width > canvas.width) {
@@ -167,7 +166,6 @@ class Player {
             let hitbox_x_offset = this.hitbox.position.x - this.position.x
             if(colliding_tile && (tile_list[game.current_map[colliding_tile.index]].texture == 'stair' || tile_list[game.current_map[colliding_tile.index]].texture == 'stair_left')) {
                 if(colliding_tile.tile_y >= this.sides.bottom - game.current_level.height) {
-                    console.log({player: this.position.y, tile: colliding_tile.tile_y})
                     this.position.y = colliding_tile.tile_y - this.height
                     this.update_hitbox()
                 }else{
