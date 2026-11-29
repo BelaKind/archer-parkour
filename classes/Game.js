@@ -9,6 +9,7 @@ class Game {
         this.camera = {
             scroll_x: -canvas.width/2,
             scroll_y: -canvas.height/2,
+            scale: 1.5
         }
 
     }
