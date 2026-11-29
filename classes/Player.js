@@ -121,16 +121,12 @@ class Player {
         this.isOnGround = false
         this.jump(deltaTime)
         this.move(deltaTime)
+        this.position.x += this.x_velocity * deltaTime
+        this.update_hitbox()
         this.check_collsion()
         
-        game.camera.scroll_y += -this.velocity * deltaTime
-        console.log(this.velocity)
-        this.position.x = 0
-        this.position.y = 0 - game.camera.scroll_y
-        this.update_hitbox() 
-        
-        
-
+        game.camera.scroll_y = -player.position.y
+        game.camera.scroll_x = -player.position.x 
     }
 
     update_hitbox() {
@@ -147,8 +143,15 @@ class Player {
             colliding_tile = cycle_tiles(this.hitbox, 'rectangle').find((tile) => tile_list[tile.identifier].player_solid)
             let hitbox_x_offset = this.hitbox.position.x - this.position.x
             if(colliding_tile && (tile_list[game.current_map[colliding_tile.index]].texture == 'stair' || tile_list[game.current_map[colliding_tile.index]].texture == 'stair_left')) {
-                this.position.y = colliding_tile.tile_y - this.height
-                this.update_hitbox()
+                if(colliding_tile.tile_y >= this.sides.bottom - game.current_level.height) {
+                    console.log({player: this.position.y, tile: colliding_tile.tile_y})
+                    this.position.y = colliding_tile.tile_y - this.height
+                    this.update_hitbox()
+                }else{
+                    this.x_velocity = 0
+                    this.position.x = (colliding_tile.tile_x - game.current_level.width) + hitbox_x_offset
+                    this.update_hitbox()
+                }
             }else if(colliding_tile){
                 this.x_velocity = 0
                 this.position.x = (colliding_tile.tile_x - game.current_level.width) + hitbox_x_offset
@@ -163,8 +166,15 @@ class Player {
             colliding_tile = cycle_tiles(this.hitbox, 'rectangle').find((tile) => tile_list[tile.identifier].player_solid)
             let hitbox_x_offset = this.hitbox.position.x - this.position.x
             if(colliding_tile && (tile_list[game.current_map[colliding_tile.index]].texture == 'stair' || tile_list[game.current_map[colliding_tile.index]].texture == 'stair_left')) {
-                this.position.y = colliding_tile.tile_y - this.height
-                this.update_hitbox()
+                if(colliding_tile.tile_y >= this.sides.bottom - game.current_level.height) {
+                    console.log({player: this.position.y, tile: colliding_tile.tile_y})
+                    this.position.y = colliding_tile.tile_y - this.height
+                    this.update_hitbox()
+                }else{
+                    this.x_velocity = 0
+                    this.position.x = (colliding_tile.tile_x + game.current_level.width) - hitbox_x_offset
+                    this.update_hitbox()
+                }
             }else if(colliding_tile){
                 this.x_velocity = 0
                 this.position.x = (colliding_tile.tile_x + game.current_level.width) - hitbox_x_offset
@@ -211,9 +221,7 @@ class Player {
             
             
         }
-        this.position.x += this.x_velocity * deltaTime
-        game.camera.scroll_x += -this.x_velocity * deltaTime
-        this.update_hitbox()
+        
     }
 
     jump(deltaTime) {
