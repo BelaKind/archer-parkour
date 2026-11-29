@@ -53,6 +53,7 @@ class Arrow {
         
         if(!this.isStuck) {
             this.shot.y_steps += this.weight * deltaTime
+            this.angle = calculate_flight_angle(this.shot.y_steps, this.shot.x_steps)
             this.position.x += (this.shot.x_steps * this.shot.speed_multiplier) * deltaTime
             this.position.y += (this.shot.y_steps * this.shot.speed_multiplier) * deltaTime
             let unit_vector = normalize_vector(this.shot.x_steps, this.shot.y_steps)
@@ -61,11 +62,10 @@ class Arrow {
 
             let colliding_tile = cycle_tiles(this, 'circle').find((tile) => tile_list[tile.identifier].texture == 'target')
 
-            if(!this.isAimline) {
-                if(!colliding_tile) {
-                    colliding_tile = cycle_tiles(this, 'circle').find((tile) => tile_list[tile.identifier].arrow_solid)
-                }
+            if(!colliding_tile) {
+                colliding_tile = cycle_tiles(this, 'circle').find((tile) => tile_list[tile.identifier].arrow_solid)
             }
+            
             if(colliding_tile) {
                 if(tile_list[colliding_tile.identifier].texture == 'target' && !this.isAimline) {
                     arrows.splice(current_arrow, 1)
@@ -73,7 +73,6 @@ class Arrow {
                     return false
                 }else if(colliding_tile) {
                     this.isStuck = true
-                    this.angle = calculate_flight_angle(this.shot.y_steps, this.shot.x_steps)
                     this.shot.x_steps = 0
                     this.shot.y_steps = 0
                 }
