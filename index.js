@@ -10,6 +10,8 @@ var path = []
 let aim_line = null
 let arrows = []
 
+let death_message = ''
+
 
 const keys = {
     isLeft: false,
@@ -35,6 +37,7 @@ let first_level = new Level()
 let game = new Game()
 const assets_loader = new AssetsLoader()
 let player = new Player()
+let enemy = new Enemy()
 
 function startup() {
     assets_loader.load_all_assets()
@@ -59,20 +62,23 @@ startup()
 // ++++++++++++++++++++++++++++Every Frame+++++++++++++++++++++++++++++++++++++++
 
 function animate(current_time) {
-    
+    let level_height = assets_loader.assets['level_template'].naturalHeight*game.current_level.height
     if (!delta_time.last_time) delta_time.last_time = current_time
     delta_time.delta_time = Math.min((current_time - delta_time.last_time) / 1000, 0.033) 
     delta_time.last_time = current_time
-    game.update_game_state()
+    game.update_game_state(level_height)
     c.textAlign = 'left'
     if(game.state == 'playing') {
         playing()
     }else if(game.state == 'dead') {
         if(player.arrows_remaining < 0) {
-            dead('You ran out of arrows')
-        }else{
-            dead('You fell to your death')
+            death_message = 'you ran out of arrows'
+        }else if(player.position.y > level_height){
+            death_message = 'your fell to your death'
+        }else if(check_rectangle_collision(player, enemy)){
+            death_message = 'you were slain by enemy'
         }
+        dead(death_message)
         
     }else if(game.state == 'won') {
         won()
