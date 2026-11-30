@@ -22,9 +22,9 @@ class Game {
         
     }
 
-    update_game_state() {
+    update_game_state(level_height) {
         
-        if(player.hitbox.position.y > canvas.height || player.arrows_remaining < 0) {
+        if(player.hitbox.position.y > level_height || player.arrows_remaining < 0 || check_rectangle_collision(player, enemy)) {
             this.state = 'dead'
         }else if(count_targets() == 0 && cycle_tiles(player, 'rectangle').find((tile) => tile_list[tile.identifier].texture == 'portal')) {
             this.state = 'won'
