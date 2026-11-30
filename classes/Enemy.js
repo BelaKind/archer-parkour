@@ -1,0 +1,50 @@
+class Enemy {
+    constructor() {
+        this.position = {
+            x: 338,
+            y: 928,
+        }
+
+        this.start_point = 338
+        this.end_point = 612
+        this.facing_direction = 1
+
+        this.speed = 170 // less then the player
+
+        this.width = 32
+        this.height= 32
+
+        this.lives = 3
+
+        this.state = 'alive'
+    }
+
+    draw_enemy() {
+        c.fillStyle = 'red'
+        c.globalAlpha = 1
+        c.fillRect(this.position.x, this.position.y, this.width, this.height)
+    }
+
+    update_enemy(deltaTime) {
+        this.move(deltaTime)
+        if(this.lives < 1) {
+            this.state = 'dead'
+        }
+        
+    }
+
+    move(deltaTime) {
+        if(this.facing_direction == 1) {
+            this.position.x += this.speed * deltaTime
+            if(this.position.x >= this.end_point) {
+                this.facing_direction = -1
+            }
+        }
+        if(this.facing_direction == -1) {
+            this.position.x -= this.speed * deltaTime
+            if(this.position.x <= this.start_point) {
+                this.facing_direction = 1
+            }
+        }
+    }
+}
