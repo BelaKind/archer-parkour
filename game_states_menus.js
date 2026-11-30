@@ -22,11 +22,10 @@ function playing() {
     player.update_player(delta_time.delta_time, level_width)
     player.update_hitbox()
     player.draw_player(assets_loader.assets, delta_time.delta_time)
-    if(game.level_number == 1) {
+    if(game.level_number == 1 && enemy.state !== 'dead') {
         enemy.update_enemy(delta_time.delta_time)
         enemy.draw_enemy()
     }
-    
     draw_arrows()
     c.restore()
     c.fillStyle = '#fce0a8'
