@@ -6,24 +6,36 @@ function playing() {
     c.save()
     c.scale(game.camera.scale, game.camera.scale)
     // c.translate(Math.min(game.camera.scroll_x, -500) +500, game.camera.scroll_y + 300)
-    c.translate(Math.min(Math.max(game.camera.scroll_x, -(canvas.width - (canvas.width/game.camera.scale/2))), -(canvas.width/game.camera.scale/2)) +(canvas.width/game.camera.scale/2), 
-    Math.min(Math.max(game.camera.scroll_y, -(canvas.height - (canvas.height/game.camera.scale/2))), -(canvas.height/game.camera.scale/2)) + (canvas.height/game.camera.scale/2))
+    let level_width = assets_loader.assets['level_template'].naturalWidth*game.current_level.width
+    let level_height = assets_loader.assets['level_template'].naturalHeight*game.current_level.height
+    let view_width = canvas.width/game.camera.scale
+    let view_height = canvas.height/game.camera.scale
+    let max_scroll_x = -view_width/2
+    let min_scroll_x = -(level_width - view_width/2)
+    let max_scroll_y = -view_height/2
+    let min_scroll_y = -(level_height - view_height/2)
+    c.translate(Math.min(Math.max(game.camera.scroll_x, min_scroll_x), max_scroll_x) + (view_width/2), 
+    Math.min(Math.max(game.camera.scroll_y, min_scroll_y), max_scroll_y) + (view_height/2))
     load_tilemap()
     draw_aim_line()
     player.update_hitbox()
-    player.update_player(delta_time.delta_time, )
+    player.update_player(delta_time.delta_time, level_width)
     player.update_hitbox()
     player.draw_player(assets_loader.assets, delta_time.delta_time)
+    if(game.level_number == 1) {
+        enemy.update_enemy(delta_time.delta_time)
+        enemy.draw_enemy()
+    }
+    
     draw_arrows()
     c.restore()
     c.fillStyle = '#fce0a8'
-    c.fillRect(0, 0, 400, 60)
+    c.fillRect(0, 0, 400, 80)
     c.font = '15px "PressStart2P-Regular"'
     c.fillStyle = 'red'
     c.globalAlpha = 1
     c.fillText(`Targets remaining: ${count_targets()}`, 30, 20)
     c.fillText(`Arrows remaining: ${player.arrows_remaining}`, 30, 40)
-
 }
 
 function game_started() {
@@ -85,7 +97,7 @@ function won() {
     c.textAlign = 'center'
     c.textBaseline = 'middle'
     c.fillStyle = '#881400'
-    if (game.level_number == 1){
+    if (game.level_number < 3){
         c.fillText('LEVEL PASSED', canvas.width/2, (canvas.height/2)-120)
         c.fillText('Press R to go to the', canvas.width/2, (canvas.height/2)+50)
         c.fillText('-NEXT LEVEL-', canvas.width/2, (canvas.height/2)+100)
