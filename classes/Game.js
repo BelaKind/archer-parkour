@@ -1,6 +1,6 @@
 class Game {
     constructor() {
-        this.level_number = 3
+        this.level_number = 1
         this.state = 'startMenu'
         this.isMouseLocked = false
         this.current_level = new Level()
@@ -24,7 +24,7 @@ class Game {
 
     update_game_state(level_height) {
 
-        if(check_rectangle_collision(player, enemy) && game.level_number ==  1) {
+        if(check_rectangle_collision(player, enemy) && game.level_number ==  1 && enemy.state == 'alive') {
             this.state = 'dead'
         }else if(player.hitbox.position.y > level_height || player.arrows_remaining < 0) {
             this.state = 'dead'
