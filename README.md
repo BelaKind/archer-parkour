@@ -5,9 +5,9 @@
 ## Screenshots & gameplay
 
 
-| gameplay |  player design |
+| gameplay |  level design |
 | :---: | :---: | 
-| ![gameplay](Screenshots/new_gameplay.gif) | ![portal design](Screenshots/portal_design.png) |
+| ![gameplay](Screenshots/new_gameplay.gif) | ![level design](Screenshots/level_design.png) |
 | **start screen** | **idle animation** |
 | ![start screen](Screenshots/start_screen.png) | ![idle animation](Screenshots/idle_animation.gif) |
 
@@ -23,11 +23,11 @@ Starting this game is just as easy as opening [Archer Parkour](https://belakind.
 - move your mouse up/down to aim
 - left-click to shoot
 - esc to pause the game and unlock your cursor
-- press R to respawn when you died or won
+- press R to respawn after you die or win
 
 ## Built with
 
-This game is completly built with vanilla browser technologies, mostly with javascript. No external frameworks or libraries were used.
+This game is completely built with vanilla browser technologies, mostly with javascript. No external frameworks or libraries were used.
 
 - **HTML5** Just for the basic structure (creating a canvas element and loading every needed .js file)
 - **CSS3** Used for styling. In this case to give the canvas a size and aspect ratio
@@ -35,24 +35,25 @@ This game is completly built with vanilla browser technologies, mostly with java
 
 ## New features & changes
 
-- player has friction and glides a bit
-- the arrow hitbox matches it's real arrowhead
-- added coyote time to let the player jump for a few frames after he left an edge
-- player has an idle and a walking animation
-- the bow has 5 angles that changes depending on the aiming angle
+- added a camera so you only see a cutout of the level - for more details and to 
+not spoil the level
+- added first prototype for an enemy - it kills you when you touch it and you can shoot it
 
 ## Coming soon
 
 - more and better animations for all objects
-- enemies
+- enemies (work in progress)
 - more levels
+- health
 
 ## Known bugs
-- the angles of the bow are slightly then the real aiming angle (because the arrow spritesheet only has 5 angles)
+
+- the angles of the bow are slightly different from the real aiming angle (because the bow spritesheet only has 5 angles)
+
 
 ## Side note
 
-I'm building this game for terra by Hack Club. This was my work of the first five weeks, updates will come in the next weeks of the terra event.
+I'm building this game for terra by Hack Club. This was my work so far, updates will come in the next weeks of the terra event.
 
 ## Credits
 
