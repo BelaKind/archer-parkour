@@ -301,6 +301,7 @@ function count_targets() {
 
 function reset_game() {
     player = new Player()
+    enemy = new Enemy()
     arrows = []
     game.state = 'playing'
     game.camera.scroll_x = 0
