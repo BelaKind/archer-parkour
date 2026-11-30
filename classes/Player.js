@@ -63,7 +63,6 @@ class Player {
             this.animation_index = (this.animation_index + 1) % (assets[this.current_animation].width/this.width)
         } 
 
-        console.log(aim_line.angle)
         aim_line_angle = aim_line.angle
         aim_line_angle = aim_line_angle * 180/ Math.PI
          
@@ -113,7 +112,7 @@ class Player {
         
     }
 
-    update_player(deltaTime) {        
+    update_player(deltaTime, level_width) {   
         this.update_hitbox()
         this.velocity += this.weight * deltaTime;
         this.position.y += this.velocity * deltaTime;
@@ -123,13 +122,15 @@ class Player {
         this.move(deltaTime)
         this.position.x += this.x_velocity * deltaTime
         this.update_hitbox()
-        this.check_collsion()
+        this.check_collsion(level_width)
+
         
         game.camera.scroll_y = -player.position.y
         game.camera.scroll_x = -player.position.x 
     }
 
     update_hitbox() {
+        
         this.hitbox.position.x = this.position.x + 4
         this.hitbox.position.y = this.position.y
         this.hitbox.width = this.realWidth
@@ -137,7 +138,8 @@ class Player {
         c.fillStyle = 'red'
     }
 
-    check_collsion() {
+    check_collsion(level_width) {
+
         let colliding_tile = cycle_tiles(this.hitbox, 'rectangle').find((tile) => tile_list[tile.identifier].player_solid)
         if(this.x_velocity > 0) {
             colliding_tile = cycle_tiles(this.hitbox, 'rectangle').find((tile) => tile_list[tile.identifier].player_solid)
@@ -156,9 +158,9 @@ class Player {
                 this.position.x = (colliding_tile.tile_x - this.realWidth) - hitbox_x_offset
                 this.update_hitbox()
             }
-            if(this.hitbox.position.x + this.hitbox.width > canvas.width) {
+            if(this.hitbox.position.x + this.hitbox.width > level_width) {
                 this.x_velocity = 0
-                this.position.x = (canvas.width - this.hitbox.width) - hitbox_x_offset
+                this.position.x = (level_width - this.hitbox.width) - hitbox_x_offset
                 this.update_hitbox()
             }
         }else if(this.x_velocity < 0) {
@@ -233,7 +235,7 @@ class Player {
                 this.coyote_time = 0.1
                 this.isOnGround = true
             }else{
-                this.velocity = 0
+                this.velocity = -20
                 this.position.y = colliding_tile.tile_y + game.current_level.height
                 this.update_hitbox()
             }
