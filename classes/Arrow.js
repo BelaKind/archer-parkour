@@ -67,9 +67,12 @@ class Arrow {
             }
 
             if(check_circle_collision(this.arrowhead.x, this.arrowhead.y, this.arrowhead.radius, enemy.position.x, enemy.position.y, enemy.width, enemy.height) && !this.isAimline) {
-                arrows.splice(current_arrow, 1)
-                enemy.lives --
-                return false
+                if(game.level_number == 1) {
+                    arrows.splice(current_arrow, 1)
+                    enemy.lives --
+                    return false
+                }
+                
             }
             if(colliding_tile) {
                 if(tile_list[colliding_tile.identifier].texture == 'target' && !this.isAimline) {
