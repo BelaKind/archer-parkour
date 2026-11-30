@@ -1,6 +1,6 @@
 class Game {
     constructor() {
-        this.level_number = 1
+        this.level_number = 3
         this.state = 'startMenu'
         this.isMouseLocked = false
         this.current_level = new Level()
@@ -23,8 +23,10 @@ class Game {
     }
 
     update_game_state(level_height) {
-        
-        if(player.hitbox.position.y > level_height || player.arrows_remaining < 0 || check_rectangle_collision(player, enemy)) {
+
+        if(check_rectangle_collision(player, enemy) && game.level_number ==  1) {
+            this.state = 'dead'
+        }else if(player.hitbox.position.y > level_height || player.arrows_remaining < 0) {
             this.state = 'dead'
         }else if(count_targets() == 0 && cycle_tiles(player, 'rectangle').find((tile) => tile_list[tile.identifier].texture == 'portal')) {
             this.state = 'won'
@@ -32,7 +34,7 @@ class Game {
             this.state = 'paused'
         }else if(this.isMouseLocked){
             this.state = 'playing'
-        }
+        } 
         
     }
 }
