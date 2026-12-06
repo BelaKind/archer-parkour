@@ -72,6 +72,7 @@ class Arrow {
                 if(check_circle_collision(this.arrowhead.x, this.arrowhead.y, this.arrowhead.radius, current_enemy.position.x, current_enemy.position.y, current_enemy.width, current_enemy.height) && !this.isAimline) {
                     arrows.splice(current_arrow, 1)
                     current_enemy.lives --
+                    current_enemy.damage_timer.restart()
                     return false
                 }
             }
