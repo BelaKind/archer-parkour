@@ -12,9 +12,13 @@ class Level {
             x: 0,
             y: 0,
         }
+
+        this.enemies = []
+
+        
     }
 
-    // Source for rgb_to_hex(): https://stackoverflow.com/a/5624139 (by Tim Down CC BY-SA 4.0)
+        // Source for rgb_to_hex(): https://stackoverflow.com/a/5624139 (by Tim Down CC BY-SA 4.0)
     rgb_to_hex(r, g, b) {
         return "#" + (1 << 24 | r << 16 | g << 8 | b).toString(16).slice(1);
     }
@@ -40,7 +44,12 @@ class Level {
             let g = template_data[i+1]
             let b = template_data[i+2]
             //let alpha = template_data[i+3]
-
+            let current_color = this.rgb_to_hex(r,g,b)
+            if('enemy' == tile_types[current_color].texture) {
+                console.log('enemy erkannt')
+                this.enemies.push(new Enemy())
+            }
+            console.log(tile_types[current_color].texture)
             this.map[i/4] = tile_types[this.rgb_to_hex(r,g,b)].identifier
             i += 3
         }
