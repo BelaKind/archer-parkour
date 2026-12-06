@@ -26,6 +26,7 @@ class Player {
         this.velocity = 0
         this.x_velocity = 0
         this.speed = 400
+        this.facing_direction = 1
 
         // jumping
         this.jump_height = 600
@@ -112,7 +113,7 @@ class Player {
         
     }
 
-    update_player(deltaTime, level_width) {   
+    update_player(deltaTime, level_width, level_height) {   
         this.update_hitbox()
         this.velocity += this.weight * deltaTime;
         this.position.y += this.velocity * deltaTime;
@@ -123,6 +124,7 @@ class Player {
         this.position.x += this.x_velocity * deltaTime
         this.update_hitbox()
         this.check_collsion(level_width)
+        this.update_game_state(level_height)
 
         
         game.camera.scroll_y = -player.position.y
@@ -139,9 +141,8 @@ class Player {
     }
 
     check_collsion(level_width) {
-
         let colliding_tile = cycle_tiles(this.hitbox, 'rectangle').find((tile) => tile_list[tile.identifier].player_solid)
-        if(this.x_velocity > 0) {
+        if(this.x_velocity > 0) { // going ritght
             colliding_tile = cycle_tiles(this.hitbox, 'rectangle').find((tile) => tile_list[tile.identifier].player_solid)
             let hitbox_x_offset = this.hitbox.position.x - this.position.x
             if(colliding_tile && (tile_list[game.current_map[colliding_tile.index]].texture == 'stair' || tile_list[game.current_map[colliding_tile.index]].texture == 'stair_left')) {
@@ -163,7 +164,8 @@ class Player {
                 this.position.x = (level_width - this.hitbox.width) - hitbox_x_offset
                 this.update_hitbox()
             }
-        }else if(this.x_velocity < 0) {
+        }else if(this.x_velocity < 0) { //going left
+            
             colliding_tile = cycle_tiles(this.hitbox, 'rectangle').find((tile) => tile_list[tile.identifier].player_solid)
             let hitbox_x_offset = this.hitbox.position.x - this.position.x
             if(colliding_tile && (tile_list[game.current_map[colliding_tile.index]].texture == 'stair' || tile_list[game.current_map[colliding_tile.index]].texture == 'stair_left')) {
@@ -246,6 +248,18 @@ class Player {
             this.isOnGround = false
             this.velocity -= this.jump_height
             this.coyote_time = 0
+        }
+    }
+
+    update_game_state(level_height) {
+        let colliding_tile = cycle_tiles(this.hitbox, 'rectangle').find((tile) => tile_list[tile.identifier].texture == 'portal')
+        if(colliding_tile && count_targets() > 0) {
+            game.state = 'won'
+            console.log('winning yeah')
+        }else if(this.hitbox.position.y > level_height || this.arrows_remaining < 0) {
+            game.state = 'dead'
+        }else if(check_rectangle_collision(player, enemy) && game.level_number ==  1 && enemy.state == 'alive') {
+            game.state = 'dead'
         }
     }
 }
