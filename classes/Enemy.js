@@ -34,6 +34,7 @@ class Enemy {
 
     update_enemy(deltaTime) {
         this.move(deltaTime)
+        this.update_game_state()
         if(this.lives < 1) {
             this.state = 'dead'
         }
@@ -52,6 +53,13 @@ class Enemy {
             if(this.position.x <= this.start_point) {
                 this.facing_direction = 1
             }
+        }
+    }
+
+    update_game_state() {
+      if(check_rectangle_collision(player, this)) {
+            game.state = 'dead'
+            death_message = 'you were slain by enemy'
         }
     }
 }
