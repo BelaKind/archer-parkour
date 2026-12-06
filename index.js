@@ -63,8 +63,6 @@ startup()
 // ++++++++++++++++++++++++++++Every Frame+++++++++++++++++++++++++++++++++++++++
 
 function animate(current_time) {
-    console.log(game.state)
-    let level_height = assets_loader.assets['level_template'].naturalHeight*game.current_level.height
     if (!delta_time.last_time) delta_time.last_time = current_time
     delta_time.delta_time = Math.min((current_time - delta_time.last_time) / 1000, 0.033) 
     delta_time.last_time = current_time
@@ -291,11 +289,11 @@ function draw_arrows() {
 }
 
 function draw_enemies() {
-    for(let i=0; i<game.current_level.enemies.length; i++) {
+    for(let i=game.current_level.enemies.length-1; i>=0; i--) {
         let current_enemy = game.current_level.enemies[i]
         current_enemy.update_enemy(delta_time.delta_time)
         if(current_enemy.state == 'alive') {
-            current_enemy.draw_enemy()
+            current_enemy.draw_enemy(assets_loader.assets, delta_time.delta_time)
         }else{
             game.current_level.enemies.splice(i,1)
         }
