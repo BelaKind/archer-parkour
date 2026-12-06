@@ -13,6 +13,7 @@ class AssetsLoader {
             {name: 'stair_left'},
             {name: 'building_sandstone'},
             {name: 'portal'},
+            {name: 'enemy'}
         ]
 
         this.fonts = [
