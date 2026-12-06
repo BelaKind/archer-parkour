@@ -15,6 +15,10 @@ class Timer {
     }
 
     get_elapsed_time() {
-        return this.elapsed_time - this.start_time
+        return performance.now() - this.start_time
+    }
+
+    restart() {
+        this.start_time = performance.now()
     }
 }
