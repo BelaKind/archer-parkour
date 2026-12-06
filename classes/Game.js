@@ -22,19 +22,22 @@ class Game {
         
     }
 
-    update_game_state(level_height) {
 
-        if(check_rectangle_collision(player, enemy) && game.level_number ==  1 && enemy.state == 'alive') {
-            this.state = 'dead'
-        }else if(player.hitbox.position.y > level_height || player.arrows_remaining < 0) {
-            this.state = 'dead'
-        }else if(count_targets() == 0 && cycle_tiles(player, 'rectangle').find((tile) => tile_list[tile.identifier].texture == 'portal')) {
-            this.state = 'won'
-        }else if(keys.isEsc){
-            this.state = 'paused'
-        }else if(this.isMouseLocked){
+    reset() {
+        player = new Player()
+        enemy = new Enemy()
+        arrows = []
+        this.camera.scroll_x = 0
+        this.camera.scroll_y = 0
+        this.state = 'loading'
+        this.load_level()
+        .then(() => {
             this.state = 'playing'
-        } 
-        
+            this.current_map = [...this.current_level.map]
+        })
+        .catch((error) => {
+            console.log(`error while restarting the game: ${error}`)
+        })
+
     }
 }
