@@ -19,7 +19,7 @@ function playing() {
     load_tilemap()
     draw_aim_line()
     player.update_hitbox()
-    player.update_player(delta_time.delta_time, level_width)
+    player.update_player(delta_time.delta_time, level_width, level_height)
     player.update_hitbox()
     player.draw_player(assets_loader.assets, delta_time.delta_time)
     if(game.level_number == 1 && enemy.state !== 'dead') {
@@ -53,6 +53,7 @@ function game_started() {
     c.fillText('Use A/D to move', canvas.width/2, (canvas.height/2)+100)
     c.fillText('space to jump', canvas.width/2, (canvas.height/2)+150)
     c.fillText('Left-click to shoot', canvas.width/2, (canvas.height/2)+200)
+    c.fillText('mouse up/down to aim', canvas.width/2, (canvas.height/2)+250)
 }
 
 function game_paused() {
@@ -81,7 +82,7 @@ function dead(death_message) {
     c.fillText(death_message, canvas.width/2, (canvas.height/2)-120)
     c.fillText('Press R to play again', canvas.width/2, (canvas.height/2)+50)
     if(keys.isR) {
-        reset_game()
+        game.reset()
     }
 }
 
@@ -102,7 +103,7 @@ function won() {
         c.fillText('-NEXT LEVEL-', canvas.width/2, (canvas.height/2)+100)
         if(keys.isR) {
             game.level_number += 1
-            reset_game()
+            game.reset()
         }
         
     }else{
@@ -111,8 +112,23 @@ function won() {
         c.fillText('Press R to play again', canvas.width/2, (canvas.height/2)+100)
         if(keys.isR) {
             game.level_number = 1
-            reset_game()
+            game.reset()
         }
     }
     
+}
+
+function loading() {
+    c.clearRect(0, 0, canvas.width, canvas.height)
+    c.fillStyle = '#f8d878'
+    c.globalAlpha = 0.3
+    c.fillRect(0, 0, canvas.width, canvas.height)
+    c.globalAlpha = 1
+    c.drawImage(assets_loader.assets['menu'], (canvas.width/2)-500, (canvas.height/2)-500, 1000, 1000)
+
+    c.font = '30px PressStart2P-Regular'
+    c.textAlign = 'center'
+    c.textBaseline = 'middle'
+    c.fillStyle = '#881400'
+    c.fillText('loading', canvas.width/2, (canvas.height/2))
 }
