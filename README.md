@@ -7,7 +7,7 @@
 
 | gameplay |  level design |
 | :---: | :---: | 
-| ![gameplay](Screenshots/new_gameplay.gif) | ![level design](Screenshots/level_design.png) |
+| ![gameplay](Screenshots/gameplay.gif) | ![level design](Screenshots/level_design.png) |
 | **start screen** | **idle animation** |
 | ![start screen](Screenshots/start_screen.png) | ![idle animation](Screenshots/idle_animation.gif) |
 
@@ -35,16 +35,20 @@ This game is completely built with vanilla browser technologies, mostly with jav
 
 ## New features & changes
 
-- added a camera so you only see a cutout of the level - for more details and to 
-not spoil the level
-- added first prototype for an enemy - it kills you when you touch it and you can shoot it
-
+- **Enemies:** scorpions that patrol the level and turn around at walls and edges. They spawn on spawn points that I can simply draw into the level template.
+- **Enemy animations:** scorpion sprite sheet with a walking animation and a red flash when it gets hit.
+- **Enemy health:** enemies have lives shown above them and take damage from arrows.
+- **Loading screen** between levels, so the game waits until the next level template has loaded.
+- **Bugfix:** the player no longer dies while the next level is loading.
+- **Code cleanup:** game states and death messages are now set exactly when something happens.
+- **Explosion animation** as a first step towards explosive arrows (coming next week).
 ## Coming soon
 
 - more and better animations for all objects
-- enemies (work in progress)
 - more levels
-- health
+- explosive arrows 
+- more types of enemies
+- a way to regenerate health
 
 ## Known bugs
 
