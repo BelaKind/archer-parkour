@@ -1,8 +1,8 @@
 class Enemy {
-    constructor() {
+    constructor(x, y) {
         this.position = {
-            x: 338,
-            y: 928,
+            x: x,
+            y: y,
         }
 
         this.start_point = 338
@@ -23,6 +23,13 @@ class Enemy {
         c.fillStyle = 'red'
         c.globalAlpha = 1
         c.fillRect(this.position.x, this.position.y, this.width, this.height)
+
+        // health indicator
+        c.font = '12px "PressStart2P-Regular"'
+        c.fillStyle = 'red'
+        c.globalAlpha = 1
+        c.fillText(`${this.lives}♥`, this.position.x + (this.width/2-10), this.position.y-5)
+
     }
 
     update_enemy(deltaTime) {
