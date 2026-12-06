@@ -20,6 +20,7 @@ class Player {
         this.realWidth = 20
 
         this.weight = 2000  
+        this.health = 100
 
         // movement variables
         this.friction = 1800
@@ -175,6 +176,7 @@ class Player {
                 this.update_hitbox()
             }
         }
+
     }
 
     move(deltaTime) {
@@ -248,6 +250,9 @@ class Player {
         }else if(this.arrows_remaining < 0) {
             game.state = 'dead'
             death_message = 'you ran out of arrows'
+        }else if(player.health <= 0) {
+            game.state = 'dead'
+            death_message = 'you were slain by enemy'
         }
     }
 }
