@@ -30,6 +30,9 @@ class Level {
         let level_template_width = image.naturalWidth
         let level_template_height = image.naturalHeight
 
+        // reset all enemies
+        this.enemies = []
+
         template_canvas.width = level_template_width
         template_canvas.height = level_template_height
         this.grid_cols = level_template_width
@@ -45,12 +48,14 @@ class Level {
             let b = template_data[i+2]
             //let alpha = template_data[i+3]
             let current_color = this.rgb_to_hex(r,g,b)
+            let index = i/4
+            let current_col = index % this.grid_cols
+            let current_row = Math.floor(index / this.grid_cols)
             if('enemy' == tile_types[current_color].texture) {
-                console.log('enemy erkannt')
-                this.enemies.push(new Enemy())
+                this.enemies.push(new Enemy(current_col*this.width, current_row*this.height))
+                current_color = '#000000'
             }
-            console.log(tile_types[current_color].texture)
-            this.map[i/4] = tile_types[this.rgb_to_hex(r,g,b)].identifier
+            this.map[index] = tile_types[current_color].identifier
             i += 3
         }
     }
