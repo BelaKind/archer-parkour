@@ -38,6 +38,7 @@ This game is completely built with vanilla browser technologies, mostly with jav
 - **Enemies:** scorpions that patrol the level and turn around at walls and edges. They spawn on spawn points that I can simply draw into the level template.
 - **Enemy animations:** scorpion sprite sheet with a walking animation and a red flash when it gets hit.
 - **Enemy health:** enemies have lives shown above them and take damage from arrows.
+- **Player health:** enemies deal random damage on contact, and each enemy has a random amount of lives.
 - **Loading screen** between levels, so the game waits until the next level template has loaded.
 - **Bugfix:** the player no longer dies while the next level is loading.
 - **Code cleanup:** game states and death messages are now set exactly when something happens.
