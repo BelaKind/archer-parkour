@@ -67,49 +67,37 @@ class Player {
         aim_line_angle = aim_line.angle
         aim_line_angle = aim_line_angle * 180/ Math.PI
          
+        c.save()
         if(this.facing_direction == -1) {
-            c.save()
             // set set orgin so the body of the player in the image is aligned as before 
             c.translate(this.hitbox.position.x + this.hitbox.width + this.hitbox.position.x - this.position.x, this.position.y);
             c.scale(-1, 1)
-            let current_range = Infinity
+            
             if (aim_line_angle >= 0) {                 // mirror the angle horizontally
                 aim_line_angle = 180 - aim_line_angle
             } else {
                 aim_line_angle = -180 - aim_line_angle
             }
-            for(const key of Object.keys(this.bow_angles)) {
-                if(Math.abs(aim_line_angle - key) < current_range){
-                    current_range = Math.abs(aim_line_angle - key)
-                    bow_animation_index = this.bow_angles[key]
-                }
-            }
-            c.globalAlpha = 1
-            c.drawImage(assets[this.current_animation], this.animation_index*this.width-1, 0, this.width, this.height, 0, 0, this.width, this.width)
-            if(this.current_animation === 'player_idle') {
-                c.drawImage(assets['bow'], bow_animation_index*this.width-1, 0, this.width, this.height, 0, 0+this.pixel_shift[this.animation_index], this.width, this.width)
-            }else{
-                c.drawImage(assets['bow'], bow_animation_index*this.width-1, 0, this.width, this.height, 0, 0, this.width, this.width)
-            }
-            c.restore()
         }else{
-            let current_range = Infinity
-            for(const key of Object.keys(this.bow_angles)) {
-                
-                if(Math.abs(aim_line_angle - key) < current_range){
-                    current_range = Math.abs(aim_line_angle - key)
-                    bow_animation_index = this.bow_angles[key]
-                }
-            }
-            c.globalAlpha = 1
-            c.drawImage(assets[this.current_animation], this.animation_index*this.width-1, 0, this.width, this.height, this.position.x, this.position.y, this.width, this.width)
-            if(this.current_animation === 'player_idle') {
-                c.drawImage(assets['bow'], bow_animation_index*this.width-1, 0, this.width, this.height, this.position.x, this.position.y+this.pixel_shift[this.animation_index], this.width, this.width)
-            }else{
-                c.drawImage(assets['bow'], bow_animation_index*this.width-1, 0, this.width, this.height, this.position.x, this.position.y, this.width, this.width)
-            }
+            c.translate(this.position.x, this.position.y)
             
         }
+        
+        let current_range = Infinity
+        for(const key of Object.keys(this.bow_angles)) {
+            if(Math.abs(aim_line_angle - key) < current_range){
+                current_range = Math.abs(aim_line_angle - key)
+                bow_animation_index = this.bow_angles[key]
+            }
+        }
+        c.globalAlpha = 1
+        c.drawImage(assets[this.current_animation], this.animation_index*this.width, 0, this.width, this.height, 0, 0, this.width, this.width)
+        if(this.current_animation === 'player_idle') {
+            c.drawImage(assets['bow'], bow_animation_index*this.width, 0, this.width, this.height, 0, 0+this.pixel_shift[this.animation_index], this.width, this.width)
+        }else{
+            c.drawImage(assets['bow'], bow_animation_index*this.width, 0, this.width, this.height, 0, 0, this.width, this.width)
+        }
+        c.restore()
         
     }
 
@@ -137,7 +125,6 @@ class Player {
         this.hitbox.position.y = this.position.y
         this.hitbox.width = this.realWidth
         this.hitbox.height = this.height
-        c.fillStyle = 'red'
     }
 
     check_collsion(level_width) {
