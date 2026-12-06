@@ -253,13 +253,14 @@ class Player {
 
     update_game_state(level_height) {
         let colliding_tile = cycle_tiles(this.hitbox, 'rectangle').find((tile) => tile_list[tile.identifier].texture == 'portal')
-        if(colliding_tile && count_targets() > 0) {
+        if(colliding_tile && count_targets() <= 0) {
             game.state = 'won'
-            console.log('winning yeah')
-        }else if(this.hitbox.position.y > level_height || this.arrows_remaining < 0) {
+        }else if(this.hitbox.position.y > level_height) {
             game.state = 'dead'
-        }else if(check_rectangle_collision(player, enemy) && game.level_number ==  1 && enemy.state == 'alive') {
+            death_message = 'you fell to your death'
+        }else if(this.arrows_remaining < 0) {
             game.state = 'dead'
+            death_message = 'you ran out of arrows'
         }
     }
 }
