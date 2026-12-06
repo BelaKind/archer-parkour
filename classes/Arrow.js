@@ -23,8 +23,11 @@ class Arrow {
         this.isStuck = false
         this.angle = 0
 
+
         this.timer = new Timer()
         this.isAimline = false
+        this.isExplosive = true
+        this.explosion_raduis = 20
 
         this.arrowhead = {
             radius: 5,
