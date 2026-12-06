@@ -10,6 +10,8 @@ var path = []
 let aim_line = null
 let arrows = []
 
+let enemies = []
+
 let death_message = ''
 
 
@@ -62,11 +64,11 @@ startup()
 // ++++++++++++++++++++++++++++Every Frame+++++++++++++++++++++++++++++++++++++++
 
 function animate(current_time) {
+    console.log(game.state)
     let level_height = assets_loader.assets['level_template'].naturalHeight*game.current_level.height
     if (!delta_time.last_time) delta_time.last_time = current_time
     delta_time.delta_time = Math.min((current_time - delta_time.last_time) / 1000, 0.033) 
     delta_time.last_time = current_time
-    game.update_game_state(level_height)
     c.textAlign = 'left'
     if(game.state == 'playing') {
         playing()
@@ -74,7 +76,7 @@ function animate(current_time) {
         if(player.arrows_remaining < 0) {
             death_message = 'you ran out of arrows'
         }else if(player.position.y > level_height){
-            death_message = 'your fell to your death'
+            death_message = 'you fell to your death'
         }else if(check_rectangle_collision(player, enemy)){
             death_message = 'you were slain by enemy'
         }
@@ -86,6 +88,8 @@ function animate(current_time) {
         game_paused()
     }else if(game.state == 'startMenu') {
         game_started()
+    }else if(game.state == 'loading') {
+        loading()
     }
     window.requestAnimationFrame(animate)
 }
@@ -98,9 +102,11 @@ document.addEventListener('pointerlockchange', (event) => {
     if(document.pointerLockElement){
         keys.isEsc = false
         game.isMouseLocked = true
+        game.state = 'playing'
     }else{
         keys.isEsc = true
         game.isMouseLocked = false
+        game.state = 'paused'
     }
 })
 canvas.addEventListener('mousemove', get_mouse_movement)
@@ -162,6 +168,9 @@ function keys_pressed(event) {
 
     if(event.code == 'Escape' && event.type == 'keydown') {
         keys.isEsc = !keys.isEsc
+        if(keys.isEsc) {
+            game.state = 'paused'
+        }
         
     }
     
@@ -298,21 +307,5 @@ function count_targets() {
     }
     return targets_remaining 
 }
-
-function reset_game() {
-    player = new Player()
-    enemy = new Enemy()
-    arrows = []
-    game.state = 'playing'
-    game.camera.scroll_x = 0
-    game.camera.scroll_y = 0
-    game.load_level()
-    .then(() => {
-        game.current_map = [...game.current_level.map]
-    })
-    .catch((error) => {
-        console.log(`error while restarting the game: ${error}`)
-    })
-
-}
+ 
 
