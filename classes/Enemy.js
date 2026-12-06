@@ -5,16 +5,14 @@ class Enemy {
             y: y,
         }
 
-        this.start_point = 338
-        this.end_point = 612
         this.facing_direction = 1
 
-        this.speed = 170 // less then the player
+        this.speed = 120 // less then the player
 
         this.width = 32
         this.height= 32
 
-        this.lives = 3
+        this.lives = Math.floor(Math.random() * (6 - 1) + 1)
 
         this.state = 'alive'
 
