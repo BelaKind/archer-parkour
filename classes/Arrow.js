@@ -66,14 +66,16 @@ class Arrow {
                 colliding_tile = cycle_tiles(this, 'circle').find((tile) => tile_list[tile.identifier].arrow_solid)
             }
 
-            if(check_circle_collision(this.arrowhead.x, this.arrowhead.y, this.arrowhead.radius, enemy.position.x, enemy.position.y, enemy.width, enemy.height) && !this.isAimline) {
-                if(game.level_number == 1) {
+            // check collision with an enemy
+            for(let i=0; i<game.current_level.enemies.length; i++) {
+                let current_enemy = game.current_level.enemies[i]
+                if(check_circle_collision(this.arrowhead.x, this.arrowhead.y, this.arrowhead.radius, current_enemy.position.x, current_enemy.position.y, current_enemy.width, current_enemy.height) && !this.isAimline) {
                     arrows.splice(current_arrow, 1)
-                    enemy.lives --
+                    current_enemy.lives --
                     return false
                 }
-                
             }
+            
             if(colliding_tile) {
                 if(tile_list[colliding_tile.identifier].texture == 'target' && !this.isAimline) {
                     arrows.splice(current_arrow, 1)
