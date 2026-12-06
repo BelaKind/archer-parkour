@@ -38,7 +38,7 @@ class Player {
         this.shoot_timer = new Timer()
         this.aim_sensitivity = 100
         this.aim_y = 0
-        this.arrows_remaining = 20
+        this.arrows_remaining = 35
 
         // animation
         this.last_animation_frame = 0
