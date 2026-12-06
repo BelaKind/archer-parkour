@@ -10,7 +10,6 @@ var path = []
 let aim_line = null
 let arrows = []
 
-let enemies = []
 
 let death_message = ''
 
@@ -73,13 +72,6 @@ function animate(current_time) {
     if(game.state == 'playing') {
         playing()
     }else if(game.state == 'dead') {
-        if(player.arrows_remaining < 0) {
-            death_message = 'you ran out of arrows'
-        }else if(player.position.y > level_height){
-            death_message = 'you fell to your death'
-        }else if(check_rectangle_collision(player, enemy)){
-            death_message = 'you were slain by enemy'
-        }
         dead(death_message)
         
     }else if(game.state == 'won') {
@@ -286,13 +278,26 @@ function draw_aim_line() {
 
 function draw_arrows() {
     for(let i=arrows.length-1; i>=0; i--) {
-        current_arrow = i 
+        let current_arrow = i 
         let isAlive = arrows[i].update_arrow(delta_time.delta_time, current_arrow)
         if (isAlive) {
             arrows[i].draw_arrow(calculate_flight_angle(arrows[i].shot.y_steps, arrows[i].shot.x_steps), assets_loader.assets['arrow'])
             if(arrows[i].position.y > canvas.height) {
                 arrows.splice(i, 1)
             }
+        }
+        
+    }
+}
+
+function draw_enemies() {
+    for(let i=0; i<game.current_level.enemies.length; i++) {
+        let current_enemy = game.current_level.enemies[i]
+        current_enemy.update_enemy(delta_time.delta_time)
+        if(current_enemy.state == 'alive') {
+            current_enemy.draw_enemy()
+        }else{
+            game.current_level.enemies.splice(i,1)
         }
         
     }
