@@ -26,12 +26,13 @@ function playing() {
     draw_arrows()
     c.restore()
     c.fillStyle = '#fce0a8'
-    c.fillRect(0, 0, 400, 80)
-    c.font = '15px "PressStart2P-Regular"'
+    c.fillRect(0, 0, 470, 100)
+    c.font = '20px "PressStart2P-Regular"'
     c.fillStyle = 'red'
     c.globalAlpha = 1
     c.fillText(`Targets remaining: ${count_targets()}`, 30, 20)
-    c.fillText(`Arrows remaining: ${player.arrows_remaining}`, 30, 40)
+    c.fillText(`Arrows remaining: ${player.arrows_remaining}`, 30, 45)
+    c.fillText(`health: ${player.health}♥`, 30, 70)
 }
 
 function game_started() {
