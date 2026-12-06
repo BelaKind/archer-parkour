@@ -12,9 +12,11 @@ class Enemy {
         this.width = 32
         this.height= 32
 
-        this.lives = Math.floor(Math.random() * (6 - 1) + 1)
+        this.lives = Math.floor(Math.random() * (6) + 1)
+        this.damage = Math.floor(Math.random() * (40-20) + 20)
 
         this.state = 'alive'
+        this.deal_damage_timer = new Timer()
 
         this.raycast = {
             position: {
@@ -109,8 +111,10 @@ class Enemy {
 
     update_game_state() {
       if(check_rectangle_collision(player, this)) {
-            game.state = 'dead'
-            death_message = 'you were slain by enemy'
+            if(this.deal_damage_timer.calculate_time(700)) {
+                player.health -= this.damage
+            }
+
         }
     }
 }
