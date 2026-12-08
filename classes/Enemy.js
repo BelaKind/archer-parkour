@@ -50,7 +50,7 @@ class Enemy {
          
         c.save()
         if(this.facing_direction == 1) {
-            // set set orgin so the body of the player in the image is aligned as before 
+            // set set orgin so the body of the enemy in the image is aligned as before 
             c.translate(this.position.x + this.width, this.position.y);
             c.scale(-1, 1)
         }else{
@@ -113,6 +113,7 @@ class Enemy {
       if(check_rectangle_collision(player, this)) {
             if(this.deal_damage_timer.calculate_time(700)) {
                 player.health -= this.damage
+                player.damage_timer.restart()
             }
 
         }
