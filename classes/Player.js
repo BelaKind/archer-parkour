@@ -47,6 +47,8 @@ class Player {
         this.current_animation = ''
         this.pixel_shift = {0: 0, 1: 1, 2: 2, 3: 1, 4: 0} // (frame: pixels to shift)
         this.bow_angles = {'-63': 0, '-33': 1, 0: 2, 50: 3, 68: 4}
+        this.damage_timer = new Timer()
+        this.damage_shown_time = 300
         
     }
     get sides() {
@@ -64,6 +66,12 @@ class Player {
             this.last_animation_frame = 0
             this.animation_index = (this.animation_index + 1) % (assets[this.current_animation].width/this.width)
         } 
+        let image = this.current_animation
+        if(this.damage_timer.get_elapsed_time()<this.damage_shown_time) {
+            image = 'player_damage'
+            this.animation_index = 0
+        }
+           
 
         aim_line_angle = aim_line.angle
         aim_line_angle = aim_line_angle * 180/ Math.PI
@@ -92,7 +100,7 @@ class Player {
             }
         }
         c.globalAlpha = 1
-        c.drawImage(assets[this.current_animation], this.animation_index*this.width, 0, this.width, this.height, 0, 0, this.width, this.width)
+        c.drawImage(assets[image], this.animation_index*this.width, 0, this.width, this.height, 0, 0, this.width, this.width)
         if(this.current_animation === 'player_idle') {
             c.drawImage(assets['bow'], bow_animation_index*this.width, 0, this.width, this.height, 0, 0+this.pixel_shift[this.animation_index], this.width, this.width)
         }else{
@@ -129,53 +137,49 @@ class Player {
     }
 
     check_collsion(level_width) {
+        
         let colliding_tile = cycle_tiles(this.hitbox, 'rectangle').find((tile) => tile_list[tile.identifier].player_solid)
-        if(this.x_velocity > 0) { // going ritght
-            colliding_tile = cycle_tiles(this.hitbox, 'rectangle').find((tile) => tile_list[tile.identifier].player_solid)
-            let hitbox_x_offset = this.hitbox.position.x - this.position.x
-            if(colliding_tile && (tile_list[game.current_map[colliding_tile.index]].texture == 'stair' || tile_list[game.current_map[colliding_tile.index]].texture == 'stair_left')) {
+        let hitbox_x_offset = this.hitbox.position.x - this.position.x
+
+        if(colliding_tile && (tile_list[game.current_map[colliding_tile.index]].texture == 'stair' || tile_list[game.current_map[colliding_tile.index]].texture == 'stair_left')) {
                 if(colliding_tile.tile_y >= this.sides.bottom - game.current_level.height) {
                     this.position.y = colliding_tile.tile_y - this.height
                     this.update_hitbox()
                 }else{
+                    if(this.x_velocity > 0) {
+                        this.position.x = (colliding_tile.tile_x - this.realWidth) - hitbox_x_offset
+                    }else if(this.x_velocity < 0 ) {
+                        this.position.x = (colliding_tile.tile_x + game.current_level.width) - hitbox_x_offset
+                    }
                     this.x_velocity = 0
+                    this.update_hitbox()
+                }
+            }else if(colliding_tile){
+                
+                if(this.x_velocity > 0) {
                     this.position.x = (colliding_tile.tile_x - this.realWidth) - hitbox_x_offset
-                    this.update_hitbox()
-                }
-            }else if(colliding_tile){
-                this.x_velocity = 0
-                this.position.x = (colliding_tile.tile_x - this.realWidth) - hitbox_x_offset
-                this.update_hitbox()
-            }
-            if(this.hitbox.position.x + this.hitbox.width > level_width) {
-                this.x_velocity = 0
-                this.position.x = (level_width - this.hitbox.width) - hitbox_x_offset
-                this.update_hitbox()
-            }
-        }else if(this.x_velocity < 0) { //going left
-            
-            colliding_tile = cycle_tiles(this.hitbox, 'rectangle').find((tile) => tile_list[tile.identifier].player_solid)
-            let hitbox_x_offset = this.hitbox.position.x - this.position.x
-            if(colliding_tile && (tile_list[game.current_map[colliding_tile.index]].texture == 'stair' || tile_list[game.current_map[colliding_tile.index]].texture == 'stair_left')) {
-                if(colliding_tile.tile_y >= this.sides.bottom - game.current_level.height) {
-                    this.position.y = colliding_tile.tile_y - this.height
-                    this.update_hitbox()
-                }else{
-                    this.x_velocity = 0
+                }else if(this.x_velocity < 0) {
                     this.position.x = (colliding_tile.tile_x + game.current_level.width) - hitbox_x_offset
+                }
+                this.x_velocity = 0
+                this.update_hitbox()
+            }
+
+            if(this.x_velocity > 0) { // going right
+                if(this.hitbox.position.x + this.hitbox.width > level_width) {
+                    this.x_velocity = 0
+                    this.position.x = (level_width - this.hitbox.width) - hitbox_x_offset
                     this.update_hitbox()
                 }
-            }else if(colliding_tile){
-                this.x_velocity = 0
-                this.position.x = (colliding_tile.tile_x + game.current_level.width) - hitbox_x_offset
-                this.update_hitbox()
+            }else if(this.x_velocity < 0) { //going left
+                if(this.hitbox.position.x < 0) {
+                    this.x_velocity = 0
+                    this.position.x = -hitbox_x_offset
+                    this.update_hitbox()
+                }
             }
-            if(this.hitbox.position.x < 0) {
-                this.x_velocity = 0
-                this.position.x = -hitbox_x_offset
-                this.update_hitbox()
-            }
-        }
+
+        
 
     }
 
