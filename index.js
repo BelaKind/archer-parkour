@@ -267,9 +267,9 @@ function draw_aim_line() {
         for (let i = 1; i < path.length; i++) {
             c.lineTo(path[i].x, path[i].y)
         }
-        c.setLineDash([2, 5])
-        c.strokeStyle = 'gray'
-        c.lineWidth = 2
+        c.setLineDash([6, 2])
+        c.strokeStyle = 'black'
+        c.lineWidth = 4
         c.stroke()
     }
 }
@@ -277,7 +277,7 @@ function draw_aim_line() {
 function draw_arrows() {
     for(let i=arrows.length-1; i>=0; i--) {
         let current_arrow = i 
-        let isAlive = arrows[i].update_arrow(delta_time.delta_time, current_arrow)
+        let isAlive = arrows[i].update_arrow(delta_time.delta_time, current_arrow, assets_loader.assets)
         if (isAlive) {
             arrows[i].draw_arrow(calculate_flight_angle(arrows[i].shot.y_steps, arrows[i].shot.x_steps), assets_loader.assets['arrow'])
             if(arrows[i].position.y > canvas.height) {
