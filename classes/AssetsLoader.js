@@ -7,6 +7,7 @@ class AssetsLoader {
             {name: 'player_idle'},
             {name: 'bow'},
             {name: 'arrow'},
+            {name: 'explosion'},
             {name: 'menu'},
             {name: 'wall'},
             {name: 'stair'},
