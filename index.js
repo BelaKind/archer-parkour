@@ -279,7 +279,10 @@ function draw_arrows() {
         let current_arrow = i 
         let isAlive = arrows[i].update_arrow(delta_time.delta_time, current_arrow, assets_loader.assets)
         if (isAlive) {
-            arrows[i].draw_arrow(calculate_flight_angle(arrows[i].shot.y_steps, arrows[i].shot.x_steps), assets_loader.assets['arrow'])
+            if(arrows[current_arrow].state == 'exploding') {
+                continue
+            }
+            arrows[current_arrow].draw_arrow(calculate_flight_angle(arrows[i].shot.y_steps, arrows[i].shot.x_steps), assets_loader.assets['arrow'])
             if(arrows[i].position.y > canvas.height) {
                 arrows.splice(i, 1)
             }

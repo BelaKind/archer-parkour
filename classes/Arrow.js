@@ -20,7 +20,7 @@ class Arrow {
 
         
         this.weight = 0.8
-        this.state = ''
+        this.state = 'flying'
         this.angle = 0
 
 
@@ -64,7 +64,7 @@ class Arrow {
         
         
         
-        if(this.state != 'stuck') {
+        if(this.state == 'flying') {
             this.shot.y_steps += this.weight * deltaTime
             this.angle = calculate_flight_angle(this.shot.y_steps, this.shot.x_steps)
             this.position.x += (this.shot.x_steps * this.shot.speed_multiplier) * deltaTime
