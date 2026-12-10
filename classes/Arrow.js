@@ -35,6 +35,10 @@ class Arrow {
             y: player_y - this.height / 2,
         }
 
+        //animation
+        this.last_animation_frame = 0
+        this.animation_index = 0
+
     }
     draw_arrow(angle, texture) {
         c.fillStyle = 'blue'; 
@@ -50,7 +54,7 @@ class Arrow {
         c.restore(); 
 
     }
-    update_arrow(deltaTime, current_arrow) {
+    update_arrow(deltaTime, current_arrow, assets) {
         
         
         
@@ -95,8 +99,20 @@ class Arrow {
             
             return true
         }else{
+            if(this.isExplosive && !this.isAimline) {
+                this.last_animation_frame += deltaTime
+                if(this.last_animation_frame >= 0.1) {// tenth of a second (for 10 fps)
+                    this.last_animation_frame = 0
+                    this.animation_index = (this.animation_index + 1) % (assets['explosion'].width/32)
+                } 
+            console.log('explosion')
+            c.globalAlpha = 1
+            c.drawImage(assets['explosion'], this.animation_index*32, 0, 32, 32, this.arrowhead.x, this.arrowhead.y, 32, 32)
+
+                
+            }
             return true
         }
-        
     }
 }
+// c.drawImage()
