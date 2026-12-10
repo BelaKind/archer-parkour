@@ -23,7 +23,7 @@ function playing() {
     player.update_hitbox()
     player.draw_player(assets_loader.assets, delta_time.delta_time)
     draw_enemies()
-    draw_arrows()
+    draw_arrows(assets_loader.assets)
     c.restore()
     c.fillStyle = '#fce0a8'
     c.fillRect(0, 0, 470, 100)
