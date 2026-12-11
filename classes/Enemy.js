@@ -27,6 +27,8 @@ class Enemy {
             height: 5,
         }
 
+        
+
         // animation
         this.last_animation_frame = 0
         this.animation_index = 0

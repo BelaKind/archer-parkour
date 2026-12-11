@@ -1,5 +1,5 @@
 class Arrow {
-    constructor(player_x, player_y) {
+    constructor(player_x, player_y, arrow_type) {
         this.width = 20
         this.height = 5
 
@@ -44,7 +44,11 @@ class Arrow {
         }
 
         // for explosive arrows
-        this.isExplosive = true // for debugging always true
+        if(arrow_type == 'explosive') {
+            this.isExplosive = true 
+        }else{
+            this.isExplosive = false
+        }
         this.explosion_radius = this.explosion.draw_height / 2
 
     }

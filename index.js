@@ -117,7 +117,7 @@ function handle_shot() {
     if(game.isMouseLocked) {
         if(player.shoot_timer.calculate_time(500)) {
             player.arrows_remaining --
-            arrows.push(new Arrow(player.hitbox.position.x + (player.hitbox.width / 2), player.position.y + (player.height / 2)))
+            arrows.push(new Arrow(player.hitbox.position.x + (player.hitbox.width / 2), player.position.y + (player.height / 2), game.arrow_type))
             current_arrow = arrows[arrows.length -1]
             let vector = calculate_flight_vector(current_arrow)
             current_arrow.shot.x_steps = vector.x_steps
@@ -162,6 +162,14 @@ function keys_pressed(event) {
             game.state = 'paused'
         }
         
+    }
+
+    if(event.code == 'KeyX' && event.type == 'keydown') {
+        if(game.arrow_type == 'normal') {
+            game.arrow_type = 'explosive'
+        }else{
+            game.arrow_type = 'normal'
+        }
     }
     
     

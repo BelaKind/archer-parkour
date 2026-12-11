@@ -6,6 +6,8 @@ class Game {
         this.current_level = new Level()
         this.current_map = null
 
+        this.arrow_type = 'normal'
+
         this.camera = {
             scroll_x: -canvas.width/2,
             scroll_y: -canvas.height/2,
