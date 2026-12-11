@@ -99,6 +99,10 @@ class Arrow {
                     return false
                 }else if(colliding_tile) {
                     this.state = 'stuck'
+                    if(this.isExplosive && !this.isAimline) {
+                        this.state = 'exploding'
+                        this.explode_tiles()
+                    }
                     this.shot.x_steps = 0
                     this.shot.y_steps = 0
                 }
@@ -107,9 +111,7 @@ class Arrow {
             
             return true
         }else{
-            this.explode_tiles()
             if(this.isExplosive && !this.isAimline) {
-                this.state = 'exploding'
                 this.last_animation_frame += deltaTime
                 if(this.last_animation_frame >= 0.06) {// tenth of a second (for 16.7 fps)
                     if(this.animation_index == assets['explosion'].width/this.explosion.frame_width-1) {
@@ -132,23 +134,18 @@ class Arrow {
     }
 
     explode_tiles() {
-        if(this.state == 'exploding') {
-            let explosion_radius = {
-                position: {x: this.position.x - this.explosion_radius, y: this.position.y - this.explosion_radius},
-                height: this.explosion_radius*2,
-                width: this.explosion_radius*2,
-            }
-            let tiles_in_range = cycle_tiles(explosion_radius, 'rectangle')
-            if(tiles_in_range) {
-                for (const [key, value] of Object.entries(tiles_in_range)) {
-                   
-                    console.log(game.current_map)
-                    if(tile_list[tiles_in_range[key].identifier].player_solid) {
-                        game.current_map[tiles_in_range[key].index] = 0
-                    }
+        let explosion_area = {
+            position: {x: this.arrowhead.x - this.explosion_radius, y: this.arrowhead.y - this.explosion_radius},
+            height: this.explosion_radius*2,
+            width: this.explosion_radius*2,
+        }
+        let tiles_in_range = cycle_tiles(explosion_area, 'rectangle')
+        if(tiles_in_range) {
+            for (const tile of tiles_in_range) {
+                if(tile_list[tile.identifier].explosive) {
+                    game.current_map[tile.index] = 0
                 }
             }
         }
     }
 }
-// c.drawImage()
