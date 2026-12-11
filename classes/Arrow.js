@@ -26,8 +26,6 @@ class Arrow {
 
         this.timer = new Timer()
         this.isAimline = false
-        this.isExplosive = true
-        this.explosion_raduis = 20
 
         this.arrowhead = {
             radius: 5,
@@ -44,6 +42,10 @@ class Arrow {
             draw_height: 64,
             draw_width: 64,
         }
+
+        // for explosive arrows
+        this.isExplosive = true // for debugging always true
+        this.explosion_radius = this.explosion.draw_height / 2
 
     }
     draw_arrow(angle, texture) {
@@ -105,12 +107,12 @@ class Arrow {
             
             return true
         }else{
+            this.explode_tiles()
             if(this.isExplosive && !this.isAimline) {
                 this.state = 'exploding'
                 this.last_animation_frame += deltaTime
                 if(this.last_animation_frame >= 0.06) {// tenth of a second (for 16.7 fps)
                     if(this.animation_index == assets['explosion'].width/this.explosion.frame_width-1) {
-                        console.log('delete')
                         arrows.splice(current_arrow, 1)
                         return false
                     }
@@ -125,6 +127,27 @@ class Arrow {
                 
             }
             return true
+        }
+        
+    }
+
+    explode_tiles() {
+        if(this.state == 'exploding') {
+            let explosion_radius = {
+                position: {x: this.position.x - this.explosion_radius, y: this.position.y - this.explosion_radius},
+                height: this.explosion_radius*2,
+                width: this.explosion_radius*2,
+            }
+            let tiles_in_range = cycle_tiles(explosion_radius, 'rectangle')
+            if(tiles_in_range) {
+                for (const [key, value] of Object.entries(tiles_in_range)) {
+                   
+                    console.log(game.current_map)
+                    if(tile_list[tiles_in_range[key].identifier].player_solid) {
+                        game.current_map[tiles_in_range[key].index] = 0
+                    }
+                }
+            }
         }
     }
 }
