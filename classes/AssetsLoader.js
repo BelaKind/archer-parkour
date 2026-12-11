@@ -2,6 +2,7 @@ class AssetsLoader {
     constructor() {
         this.textures = [
             {name: 'regular_sandstone'},
+            {name: 'cracked_sandstone'},
             {name: 'target'},
             {name: 'player_walking'},
             {name: 'player_idle'},
