@@ -67,3 +67,5 @@ I'm building this game for terra by Hack Club. This was my work so far, updates 
 
 - **Explosion:** Explosion_03.wav by LittleRobotSoundFactory -- https://freesound.org/s/270311/ -- License: Attribution 4.0 (shortened)
 - **Damage:** Hit_00.wav by LittleRobotSoundFactory -- https://freesound.org/s/270327/ -- License: Attribution 4.0
+- **Other sound effects** from [200 Free SFX](https://kronbits.itch.io/freesfx) by Kronbits
+ and [Arcade Sound Effects Pack](https://ci.itch.io/arcade-sound-effects-pack) by Chequered Ink both [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
