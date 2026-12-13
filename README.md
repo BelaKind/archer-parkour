@@ -24,6 +24,7 @@ Starting this game is just as easy as opening [Archer Parkour](https://belakind.
 - left-click to shoot
 - esc to pause the game and unlock your cursor
 - press R to respawn after you die or win
+- X to change arrow types
 
 ## Built with
 
@@ -35,14 +36,12 @@ This game is completely built with vanilla browser technologies, mostly with jav
 
 ## New features & changes
 
-- **Enemies:** scorpions that patrol the level and turn around at walls and edges. They spawn on spawn points that I can simply draw into the level template.
-- **Enemy animations:** scorpion sprite sheet with a walking animation and a red flash when it gets hit.
-- **Enemy health:** enemies have lives shown above them and take damage from arrows.
-- **Player health:** enemies deal random damage on contact, and each enemy has a random amount of lives.
-- **Loading screen** between levels, so the game waits until the next level template has loaded.
-- **Bugfix:** the player no longer dies while the next level is loading.
-- **Code cleanup:** game states and death messages are now set exactly when something happens.
-- **Explosion animation** as a first step towards explosive arrows (coming next week).
+- added sound effects
+- added 4th level
+- aimline is easier to see
+- player turns red when it gets damage
+- the player can change arrow types by pressing X
+- explosive arrows and cracked sandstone (destroy it with these arrows)
 ## Coming soon
 
 - more and better animations for all objects
