@@ -114,7 +114,7 @@ class Enemy {
     update_game_state() {
       if(check_rectangle_collision(player, this)) {
             if(this.deal_damage_timer.calculate_time(700)) {
-                play_sound('damage_audio', true)
+                play_sound('player_damage_audio', true)
                 player.health -= this.damage
                 player.damage_timer.restart()
             }

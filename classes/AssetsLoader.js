@@ -26,7 +26,13 @@ class AssetsLoader {
         this.sounds = [
             {name: 'explosion_audio'},
             {name: 'damage_audio'},
-            {name: 'footstep_audio'},
+            {name: 'grass_footstep_audio'},
+            {name: 'mud_footstep_audio'},
+            {name: 'player_damage_audio'},
+            {name: 'death_audio'},
+            {name: 'destruction_audio'},
+            {name: 'jump_audio'},
+            {name: 'success_audio'},
         ]
 
         this.assets = {}
@@ -43,6 +49,7 @@ class AssetsLoader {
             for(let sound of this.sounds) {
                 let sound_promise = null
                 this.assets[sound.name] = new Audio(`assets/sounds/${sound.name}.wav`)
+                this.assets[sound.name].preservePitch = false
                 sound_promise = new Promise((resolve, reject) => {
                     this.assets[sound.name].addEventListener('canplaythrough', () => {  //fires when the sound is ready to play without any pauses
                         resolve("sound data loaded")

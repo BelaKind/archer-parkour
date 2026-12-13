@@ -101,6 +101,7 @@ class Arrow {
                 if(tile_list[colliding_tile.identifier].texture == 'target' && !this.isAimline) {
                     arrows.splice(current_arrow, 1)
                     game.current_map[colliding_tile.index] = 0
+                    play_sound('destruction_audio', true)
                     return false
                 }else if(colliding_tile) {
                     this.state = 'stuck'

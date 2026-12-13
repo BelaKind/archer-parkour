@@ -49,7 +49,10 @@ class Player {
         this.bow_angles = {'-63': 0, '-33': 1, 0: 2, 50: 3, 68: 4}
         this.damage_timer = new Timer()
         this.damage_shown_time = 300
+
+        // sound
         this.footstep_timer = new Timer()
+        this.footstep_sounds = ['mud_footstep_audio', 'grass_footstep_audio']
         
     }
     get sides() {
@@ -185,19 +188,18 @@ class Player {
     }
 
     move(deltaTime) {
+        
+        if(this.isOnGround && this.footstep_timer.calculate_time(300) && (keys.isLeft || keys.isRight)) {
+            let random_footstep_sound = this.footstep_sounds[Math.floor(Math.random() *2)]
+            adjust_volume(random_footstep_sound, 0.2)
+            play_sound(random_footstep_sound, true, 1)
+        }
         if (keys.isLeft) {
-            if(this.isOnGround && this.footstep_timer.calculate_time(150)) {
-                adjust_volume('footstep_audio', 0.2)
-                play_sound('footstep_audio', false)
-            }
+            
             this.facing_direction = -1
             // accelerate the player when he starts moving
             this.x_velocity = Math.max(this.x_velocity - this.weight * deltaTime, -this.speed) // if it is under the limit increase the speed
         }else if(keys.isRight) {
-            if(this.isOnGround && this.footstep_timer.calculate_time(150)) {
-                adjust_volume('footstep_audio', 0.2)
-                play_sound('footstep_audio', false)
-            }
             this.facing_direction = 1
             // accelerate the player when he starts moving
             this.x_velocity = Math.min(this.x_velocity + this.weight * deltaTime, this.speed) // if it is under the limit increase the speed
@@ -240,6 +242,7 @@ class Player {
                 this.coyote_time = 0.1
                 this.isOnGround = true
             }else{
+                
                 this.velocity = -20
                 this.position.y = colliding_tile.tile_y + game.current_level.height
                 this.update_hitbox()
@@ -249,6 +252,8 @@ class Player {
         if(keys.isSpace && (this.coyote_time > 0)) {
             this.velocity = 0;
             this.isOnGround = false
+            adjust_volume('jump_audio', 0.2)
+            play_sound('jump_audio', true)
             this.velocity -= this.jump_height
             this.coyote_time = 0
         }
@@ -258,14 +263,18 @@ class Player {
         let colliding_tile = cycle_tiles(this.hitbox, 'rectangle').find((tile) => tile_list[tile.identifier].texture == 'portal')
         if(colliding_tile && count_targets() <= 0) {
             game.state = 'won'
+            play_sound('success_audio', false)
         }else if(this.hitbox.position.y > level_height) {
             game.state = 'dead'
+            play_sound('death_audio')
             death_message = 'you fell to your death'
         }else if(this.arrows_remaining < 0) {
             game.state = 'dead'
+            play_sound('death_audio')
             death_message = 'you ran out of arrows'
         }else if(player.health <= 0) {
             game.state = 'dead'
+            play_sound('death_audio')
             death_message = 'you were slain by enemy'
         }
     }
