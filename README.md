@@ -63,3 +63,6 @@ I'm building this game for terra by Hack Club. This was my work so far, updates 
 ## Credits
 
 - **Font:** 'Press Start 2P' designed by [CodeMan38](https://zone38.net) (Licensed under [SIL Open Font License 1.1](http://sil.org))
+### Sounds
+
+- **Explosion:** Explosion_03.wav by LittleRobotSoundFactory -- https://freesound.org/s/270311/ -- License: Attribution 4.0
