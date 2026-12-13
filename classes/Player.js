@@ -186,10 +186,18 @@ class Player {
 
     move(deltaTime) {
         if (keys.isLeft) {
+            if(this.isOnGround && this.footstep_timer.calculate_time(150)) {
+                adjust_volume('footstep_audio', 0.2)
+                play_sound('footstep_audio', false)
+            }
             this.facing_direction = -1
             // accelerate the player when he starts moving
             this.x_velocity = Math.max(this.x_velocity - this.weight * deltaTime, -this.speed) // if it is under the limit increase the speed
         }else if(keys.isRight) {
+            if(this.isOnGround && this.footstep_timer.calculate_time(150)) {
+                adjust_volume('footstep_audio', 0.2)
+                play_sound('footstep_audio', false)
+            }
             this.facing_direction = 1
             // accelerate the player when he starts moving
             this.x_velocity = Math.min(this.x_velocity + this.weight * deltaTime, this.speed) // if it is under the limit increase the speed
@@ -201,9 +209,7 @@ class Player {
             }
             
         }
-        if(this.footstep_timer.calculate_time(100)) {
-            play_sound('footstep_audio', false)
-        }
+        
 
         if(this.x_velocity !== 0) {
             if(this.current_animation !== 'player_walking') {
