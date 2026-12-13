@@ -321,5 +321,12 @@ function count_targets() {
     }
     return targets_remaining 
 }
+
+function play_sound(name, play_from_start) {
+    if(play_from_start) {
+        assets_loader.assets[name].currentTime = 0
+    }
+    assets_loader.assets[name].play()
+}
  
 
