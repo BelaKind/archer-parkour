@@ -23,7 +23,7 @@ function playing() {
     player.update_hitbox()
     player.draw_player(assets_loader.assets, delta_time.delta_time)
     draw_enemies()
-    draw_arrows(assets_loader.assets)
+    draw_arrows(assets_loader.assets, level_height)
     c.restore()
     c.fillStyle = '#fce0a8'
     c.fillRect(0, 0, 470, 125)
@@ -97,7 +97,7 @@ function won() {
     c.textAlign = 'center'
     c.textBaseline = 'middle'
     c.fillStyle = '#881400'
-    if (game.level_number < 3){
+    if (game.level_number < 4){
         c.fillText('LEVEL PASSED', canvas.width/2, (canvas.height/2)-120)
         c.fillText('Press R to go to the', canvas.width/2, (canvas.height/2)+50)
         c.fillText('-NEXT LEVEL-', canvas.width/2, (canvas.height/2)+100)

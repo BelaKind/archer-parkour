@@ -282,7 +282,7 @@ function draw_aim_line() {
     }
 }
 
-function draw_arrows() {
+function draw_arrows(level_height) {
     for(let i=arrows.length-1; i>=0; i--) {
         let current_arrow = i 
         let isAlive = arrows[i].update_arrow(delta_time.delta_time, current_arrow, assets_loader.assets)
@@ -291,7 +291,7 @@ function draw_arrows() {
                 continue
             }
             arrows[current_arrow].draw_arrow(calculate_flight_angle(arrows[i].shot.y_steps, arrows[i].shot.x_steps), assets_loader.assets['arrow'])
-            if(arrows[i].position.y > canvas.height) {
+            if(arrows[i].position.y > level_height) {
                 arrows.splice(i, 1)
             }
         }
