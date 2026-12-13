@@ -91,6 +91,7 @@ class Arrow {
                 if(check_circle_collision(this.arrowhead.x, this.arrowhead.y, this.arrowhead.radius, current_enemy.position.x, current_enemy.position.y, current_enemy.width, current_enemy.height) && !this.isAimline) {
                     arrows.splice(current_arrow, 1)
                     current_enemy.lives --
+                    play_sound('damage_audio', true)
                     current_enemy.damage_timer.restart()
                     return false
                 }
@@ -104,8 +105,7 @@ class Arrow {
                 }else if(colliding_tile) {
                     this.state = 'stuck'
                     if(this.isExplosive && !this.isAimline) {
-                        assets_loader.assets['explosion_audio'].currentTime = 0
-                        assets_loader.assets['explosion_audio'].play()
+                        play_sound('explosion_audio', true)
                         this.state = 'exploding'
                         this.explode_tiles()
                         
