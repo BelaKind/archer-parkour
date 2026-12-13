@@ -329,4 +329,7 @@ function play_sound(name, play_from_start) {
     assets_loader.assets[name].play()
 }
  
+function adjust_volume(name, volume) {
+    assets_loader.assets[name].volume = volume
+}
 
