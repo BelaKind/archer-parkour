@@ -104,8 +104,10 @@ class Arrow {
                 }else if(colliding_tile) {
                     this.state = 'stuck'
                     if(this.isExplosive && !this.isAimline) {
+                        assets_loader.assets['explosion_audio'].play()
                         this.state = 'exploding'
                         this.explode_tiles()
+                        
                     }
                     this.shot.x_steps = 0
                     this.shot.y_steps = 0
