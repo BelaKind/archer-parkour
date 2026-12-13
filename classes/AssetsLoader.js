@@ -23,6 +23,10 @@ class AssetsLoader {
             {name: 'PressStart2P-Regular', path: 'assets/fonts/PressStart2P-Regular.ttf'},
         ]
 
+        this.sounds = [
+            {name: 'explosion_audio'},
+        ]
+
         this.assets = {}
     }
 
@@ -30,8 +34,23 @@ class AssetsLoader {
         let promises = []
         for(let texture of this.textures) {
             this.assets[texture.name] = new Image()
-            this.assets[texture.name].src = `assets/${texture.name}.png`
+            this.assets[texture.name].src = `assets/textures/${texture.name}.png`
             promises.push(this.assets[texture.name].decode())
+        }
+
+        for(let sound of this.sounds) {
+            let sound_promise = null
+            this.assets[sound.name] = new Audio(`assets/sounds/${sound.name}.wav`)
+            sound_promise = new Promise((resolve, reject) => {
+                this.assets[sound.name].addEventListener('canplaythrough', () => {  //fires when the sound is ready to play without any pauses
+                    resolve("sound data loaded")
+                })
+                this.assets[sound.name].addEventListener('error', () => {  
+                    reject(`sound file ${sound.name}.wav was not loaded`)
+                })
+               
+            })
+            promises.push(sound_promise)
         }
 
         for(let current_font of this.fonts) {
