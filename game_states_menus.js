@@ -47,12 +47,13 @@ function game_started() {
     c.textAlign = 'center'
     c.textBaseline = 'middle'
     c.fillStyle = '#881400'
-    c.fillText('Archer Parkour', canvas.width/2, (canvas.height/2)-120)
-    c.fillText('START', canvas.width/2, (canvas.height/2)+20)
-    c.fillText('Use A/D to move', canvas.width/2, (canvas.height/2)+100)
-    c.fillText('space to jump', canvas.width/2, (canvas.height/2)+150)
-    c.fillText('Left-click to shoot', canvas.width/2, (canvas.height/2)+200)
-    c.fillText('mouse up/down to aim', canvas.width/2, (canvas.height/2)+250)
+    c.fillText('Archer Parkour', canvas.width/2, (canvas.height/2)-200)
+    c.fillText('START', canvas.width/2, (canvas.height/2)-50)
+    c.fillText('Use A/D to move', canvas.width/2, (canvas.height/2))
+    c.fillText('space to jump', canvas.width/2, (canvas.height/2)+50)
+    c.fillText('Left-click to shoot', canvas.width/2, (canvas.height/2)+100)
+    c.fillText('mouse up/down to aim', canvas.width/2, (canvas.height/2)+150)
+    c.fillText('X to switch arrows', canvas.width/2, (canvas.height/2)+200)
 }
 
 function game_paused() {
