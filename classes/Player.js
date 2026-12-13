@@ -49,6 +49,7 @@ class Player {
         this.bow_angles = {'-63': 0, '-33': 1, 0: 2, 50: 3, 68: 4}
         this.damage_timer = new Timer()
         this.damage_shown_time = 300
+        this.footstep_timer = new Timer()
         
     }
     get sides() {
@@ -199,6 +200,9 @@ class Player {
                 this.x_velocity = Math.min(this.x_velocity + this.friction * deltaTime, 0)
             }
             
+        }
+        if(this.footstep_timer.calculate_time(100)) {
+            play_sound('footstep_audio', false)
         }
 
         if(this.x_velocity !== 0) {
