@@ -25,6 +25,8 @@ class AssetsLoader {
 
         this.sounds = [
             {name: 'explosion_audio'},
+            {name: 'damage_audio'},
+            {name: 'footstep_audio'},
         ]
 
         this.assets = {}
@@ -38,20 +40,20 @@ class AssetsLoader {
             promises.push(this.assets[texture.name].decode())
         }
 
-        for(let sound of this.sounds) {
-            let sound_promise = null
-            this.assets[sound.name] = new Audio(`assets/sounds/${sound.name}.wav`)
-            sound_promise = new Promise((resolve, reject) => {
-                this.assets[sound.name].addEventListener('canplaythrough', () => {  //fires when the sound is ready to play without any pauses
-                    resolve("sound data loaded")
+            for(let sound of this.sounds) {
+                let sound_promise = null
+                this.assets[sound.name] = new Audio(`assets/sounds/${sound.name}.wav`)
+                sound_promise = new Promise((resolve, reject) => {
+                    this.assets[sound.name].addEventListener('canplaythrough', () => {  //fires when the sound is ready to play without any pauses
+                        resolve("sound data loaded")
+                    })
+                    this.assets[sound.name].addEventListener('error', () => {  
+                        reject(`sound file ${sound.name}.wav was not loaded`)
+                    })
+                
                 })
-                this.assets[sound.name].addEventListener('error', () => {  
-                    reject(`sound file ${sound.name}.wav was not loaded`)
-                })
-               
-            })
-            promises.push(sound_promise)
-        }
+                promises.push(sound_promise)
+            }
 
         for(let current_font of this.fonts) {
             this.assets[current_font.name] = new FontFace(current_font.name, `url(${current_font.path})`)
